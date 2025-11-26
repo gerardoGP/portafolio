@@ -1,211 +1,475 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-    <header class="header">
-        <nav class="nav">
-            <ul>
-                <li>
-                    <a href="#trabajos">Trabajos</a>
-                </li>
-                <li>
-                    <a href="">Sobre mi</a>
-                </li>
-                <li>
-                    <a href="https://wa.me/51959913931" target="_blank">Contactame</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Tu Nombre — Desarrollador Backend</title>
+        <meta name="description"
+            content="Portafolio de un desarrollador backend: experiencia, proyectos, skills y contacto." />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+        <style>
+    /* ====== Variables y base ====== */
+    :root{
+      --bg: #0b0f14;
+      --surface: #0f1620;
+      --surface-2: #0b1320;
+      --text: #e6edf3;
+      --muted: #9fb0c0;
+      --primary: #5ec2f2;
+      --accent: #9bdb4d;
+      --warning: #f2c24e;
+      --danger: #ff6b6b;
+      --border: #1f2a36;
+      --ring: #1a91ff33;
+      --code: #0a1018;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --space: clamp(16px, 2.2vw, 28px);
+      --maxw: 1100px;
+    }
 
-    <section class="banner">
-        <div>
-            <h1 class="title">Mi nombre es Gerardo Garibay,</h1>
-            <h1 class="title">Full Stack Web Developer</h1>
-            <p class="resume">
-                Soy un el programador de sueños
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% -10%, #102237 0, transparent 60%),
+                  radial-gradient(1000px 600px at 120% 10%, #1a2533 0, transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      letter-spacing:.2px;
+    }
+
+    a{color:var(--primary); text-decoration:none}
+    a:hover{ text-decoration:underline }
+
+    .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space); }
+
+    /* ====== Header ====== */
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(11,15,20,.85), rgba(11,15,20,.55));
+      border-bottom:1px solid var(--border);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand{ display:flex; align-items:center; gap:12px; font-weight:700; }
+    .logo{
+      width:36px; height:36px; border-radius:10px;
+      background: white;
+      box-shadow: inset 0 0 20px #ffffff40, 0 8px 20px #5ec2f233;
+    }
+    .nav a.btn{ padding:.55rem .9rem; border:1px solid var(--border); border-radius:12px; background: #0c121b; box-shadow: var(--shadow);}
+    .nav a.btn:hover{ border-color:#23405a; background:#0e1723; text-decoration:none }
+
+    /* ====== Hero ====== */
+    .hero{ padding: calc(var(--space)*2) 0; display:grid; grid-template-columns: 1.2fr .8fr; gap: var(--space); align-items:center; }
+    .hero h1{ margin:0 0 12px; font-size: clamp(28px, 4.5vw, 48px); line-height:1.15; }
+    .hero p{ color: var(--muted); margin: 0 0 20px; font-size: clamp(15px, 1.6vw, 18px); }
+    .hero .ctas{ display:flex; gap:12px; flex-wrap:wrap }
+    .btn-primary, .btn-ghost{
+      display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+      padding:.9rem 1.1rem; border-radius:14px; border:1px solid var(--border);
+      font-weight:600; letter-spacing:.3px;
+    }
+    .btn-primary{ background: linear-gradient(180deg,#11283b,#0b1a29); box-shadow: 0 10px 18px #05111d; }
+    .btn-primary:hover{ border-color:#265275 }
+    .btn-ghost{ background: #0b131f; }
+    .btn-ghost:hover{ border-color:#1f3a55 }
+
+    .card-hero{
+      background: radial-gradient(600px 300px at 20% 0%, #122235 0, transparent 60%), var(--surface);
+      border:1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: var(--space);
+    }
+    .status{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top: 16px; }
+    .status .pill{
+      padding:.45rem .7rem; border:1px dashed #274055; border-radius:999px; color:var(--muted); font-size:13px;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    /* ====== Secciones ====== */
+    section{ padding: calc(var(--space)*1.6) 0; }
+    .section-title{
+      display:flex; align-items:center; gap:10px; margin:0 0 18px 0;
+      font-size: clamp(18px, 2.2vw, 22px); letter-spacing:.3px;
+    }
+    .section-title .dot{ width:10px; height:10px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 6px var(--ring); }
+
+    /* ====== Skills ====== */
+    .skills{ display:flex; flex-wrap:wrap; gap:10px; }
+    .badge{
+      border:1px solid var(--border); border-radius:999px; padding:.45rem .7rem; background:#0b131f; color:#cfe5ff;
+      font-size:13px; display:inline-flex; gap:8px; align-items:center; white-space:nowrap;
+    }
+    .badge .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); }
+
+    /* ====== Experiencia (timeline) ====== */
+    .timeline{ position:relative; margin: 10px 0 0 0; }
+    .timeline::before{ content:""; position:absolute; left:14px; top:0; bottom:0; width:2px; background:#1a2633; }
+    .item{ display:grid; grid-template-columns: 36px 1fr; gap:12px; margin-bottom:18px; }
+    .item .dot{ width:12px; height:12px; border-radius:50%; background:var(--warning); margin-top:6px; box-shadow:0 0 0 6px #f2c24e22; }
+    .role-card{
+      background: linear-gradient(180deg, #0e1723, #0b131d); border:1px solid var(--border);
+      border-radius:14px; padding:14px 16px; box-shadow: var(--shadow);
+    }
+    .role-card h3{ margin:0; font-size:16px }
+    .meta{ display:flex; gap:8px; flex-wrap:wrap; color: var(--muted); font-size: 13px; margin-top:4px; }
+    .role-card ul{ margin:10px 0 0 18px; color:#cbd6e2; }
+
+    /* ====== Proyectos ====== */
+    .grid{ display:grid; gap:16px; grid-template-columns: repeat(3, 1fr); }
+    .project{
+      border:1px solid var(--border); border-radius:16px; overflow:hidden; background: #0b131f; box-shadow: var(--shadow);
+      display:flex; flex-direction:column;
+    }
+    .project .cover{ aspect-ratio: 16/9; background: linear-gradient(135deg, #1d2f46, #0d1b2a); display:flex; align-items:center; justify-content:center; font-weight:700; color:#7ad4ff88 }
+    .project .body{ padding:14px 16px; }
+    .project h4{ margin:0 0 6px; font-size:16px }
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+    .chip{ font-size:12px; border:1px solid var(--border); padding:.25rem .5rem; border-radius:999px; color:#b7c9da; }
+    .button-download{font-size:12px;border-radius: 5px;padding: 5px 10px 5px 10px;background-color: rgba(178, 51, 19, 0.489);color: white;}
+    .button-download:hover{background-color: red;}
+    /* ====== Contacto ====== */
+    .contact{
+      display:grid; gap:16px; grid-template-columns: 1fr 1fr; align-items:start;
+    }
+    .card{ border:1px solid var(--border); border-radius:16px; background: #0b131f; padding:16px; box-shadow: var(--shadow); }
+    .field{ display:grid; gap:6px; margin-bottom:12px; }
+    label{ font-size:13px; color:#b7c9da }
+    input, textarea{
+      background:#09111a; border:1px solid #132233; color:var(--text); border-radius:12px; padding:.8rem .9rem; outline:none;
+    }
+    input:focus, textarea:focus{ border-color:#244662; box-shadow:0 0 0 3px #1a91ff22 }
+    textarea{ min-height:140px; resize:vertical }
+    .btn-submit{ width:100%; margin-top:4px }
+
+    /* ====== Footer ====== */
+    footer{ border-top:1px solid var(--border); color: var(--muted); padding: 18px 0 40px; }
+    .foot{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap }
+    .social{ display:flex; gap:10px }
+    .icon-btn{ width:38px; height:38px; border:1px solid var(--border); border-radius:12px; display:grid; place-items:center; background:#0c121b }
+    .icon-btn:hover{ border-color:#254966; }
+
+    /* ====== Utilidades ====== */
+    .muted{ color: var(--muted) }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* ====== Responsivo ====== */
+    @media (max-width: 960px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr 1fr }
+      .contact{ grid-template-columns: 1fr }
+    }
+    @media (max-width: 640px){
+      .grid{ grid-template-columns: 1fr }
+      .nav a.btn{ display:none }
+    }
+
+    /* ====== Modo claro opcional (activar quitando el comentario) ====== */
+    /*
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f5f7fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#0b1220; --muted:#5b6b7b; --border:#e4e9f0; --code:#f2f5f9; --shadow: 0 10px 30px rgba(10,16,24,.05); }
+      body{ background: linear-gradient(180deg,#f2f6fb, #fbfdff) }
+      .btn-primary{ background: linear-gradient(180deg,#eaf2ff,#dfeafd); box-shadow:none }
+      .project .cover{ background: linear-gradient(135deg, #e9f1ff, #f6f9ff); color:#3a78b1 }
+    }
+    */
+
+    /* ====== Estilos impresión (CV) ====== */
+    @media print{
+      header, .btn-primary, .btn-ghost, .chips, .social, .contact { display:none !important }
+      body{ background:#fff; color:#111 }
+      .card, .role-card, .project{ border-color:#ddd; box-shadow:none }
+      a{ text-decoration:none; color:#111 }
+    }
+  </style>
+    </head>
+    <body>
+        <!-- ====== Header ====== -->
+        <header>
+            <div class="wrap nav" role="navigation"
+                aria-label="Navegación principal">
+                <div class="brand">
+                    <!-- <div class="logo" aria-hidden="true"><img width="20%" src="logo3-java.png" alt=""></div> -->
+                    <img width="20%" class="logo" src="java.png" alt="">
+                    <span>Gerardo Garibay</span>
+                </div>
+                <nav class="links" aria-label="Secciones">
+                    <a class="btn" href="#experiencia">Experiencia</a>
+                    <a class="btn" href="#proyectos">Proyectos</a>
+                    <a class="btn" href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="wrap hero" id="inicio">
+            <div>
+                <div class="profile-pic">
+                    <img src="yo.png" alt="Foto de Tu Nombre" />
+                </div>
+                <h1>Ingeniero de Sistemas<br /> </h1>
+                <p>
+                    +3 años de experiencia en el desarrollo web, full stack, CI/CD
+                    estable y modelamiento de bases de datos.
+                    Enfocado en rendimiento, observabilidad y buenas prácticas.
+                </p>
+                <div class="ctas">
+                    <a class="btn-primary" href="#proyectos">🔍 Ver
+                        proyectos</a>
+                    <a class="btn-ghost" href="#contacto">✉️ Contáctame</a>
+                    <a class="btn-ghost" href="#cv" download>⬇️ Descargar CV</a>
+                </div>
+                <div class="status">
+                    <div class="pill">🟢 Disponible freelance</div>
+                    <div class="pill">🌎 Remoto / Híbrido</div>
+                </div>
+            </div>
+            <aside class="card-hero" aria-label="Resumen rápido">
+                <h2 class="sr-only">Resumen</h2>
+                <div class="skills">
+                    <span class="badge"><span class="dot"></span> Java / Spring Boot</span>
+                    <span class="badge"><span class="dot"></span> Node.js / ExpressJs</span>
+                    <span class="badge"><span class="dot"></span> Python / Flask</span>
+                    <span class="badge"><span class="dot"></span> SQL / NoSQL</span>
+                    <span class="badge"><span class="dot"></span> Azure</span>
+                    <span class="badge"><span class="dot"></span> Docker</span>
+                    <span class="badge"><span class="dot"></span> CI/CD</span>
+                    <span class="badge"><span class="dot"></span> Git / GitHub</span>
+                </div>
+                <div style="height:12px"></div>
+                <div class="muted" style="font-size:14px">
+                    <strong>Stack actual:</strong> Java 17, Spring Boot 3,
+                    PostgreSQL, MySQL, Docker, Versionamiento con Git.
+                </div>
+            </aside>
+        </section>
+
+        <!-- ====== Sobre mí ====== -->
+        <section class="wrap" id="sobre-mi">
+            <h2 class="section-title"><span class="dot"></span>Sobre mí</h2>
+            <p class="muted">
+                Mi nombre es <b>Gerardo Enrique Garibay Palomino</b>, soy titulado en Ingeniería de Sistemas, con 3 años de experiencia en desarrollo de software con metodología ágil, conocimientos en los lenguajes de programación java (Spring Boot), php (laravel) y javascript (Express.js y React). Abierto a nuevas oportunidades con disponibilidad inmediata y alta capacidad de adaptación al entorno y método de trabajo.
             </p>
-            <button class="btn-primary" onclick="abrir_cv()">Download Resume</button>
-        </div>
-        <div>
-            <img class="img-profile" src="images/yo.jpg" alt="" />
-        </div>
-    </section>
-    <hr>
-    <section>
-        <div class="section-works" id="trabajos">
-            <h4 class="text-works">Progress job</h4>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/practica1/" target="_blank">
-                        <img src="images/practica1.png" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/practica1/" target="_blank">
-                        <h2>Practica 1</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/practica4/" target="_blank">
-                        <img src="images/practica4.png" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/practica4/" target="_blank">
-                        <h2>Practica 4</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/cartilla/" target="_blank">
-                        <img src="images/reto1.png" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/cartilla/" target="_blank">
-                        <h2>Reto 1 - Tarjeta</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/login/" target="_blank">
-                        <img src="images/reto2.png" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/login/" target="_blank">
-                        <h2>Reto 2 - Login</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto3/" target="_blank">
-                        <img src="images/image-equilibrium.jpg" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto3/" target="_blank">
-                        <h2>Reto 3 - NFT Design</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto4/" target="_blank">
-                        <img src="images/reto4.svg" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto4/" target="_blank">
-                        <h2>Reto 4 - Landing Page</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto5/" target="_blank">
-                        <img src="images/reto5.jpg" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto5/" target="_blank">
-                        <h2>Reto 5 - Grid</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-            <div class="card">
-                <div>
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto6/" target="_blank">
-                        <img src="images/reto6.jpg" alt="" />
-                    </a>
-                </div>
-                <div class="container-detail">
-                    <a class="link-portafolio" href="https://gerardogp.github.io/reto6/" target="_blank">
-                        <h2>Reto 6</h2>
-                    </a>
-                    <p>
-                        <span class="label-dark">2022</span>
-                        <span class="text-light">&nbsp;&nbsp;&nbsp;NFT Design</span>
-                    </p>
-                    <p class="resume">
-                        Este reto fue hecho en front-end mentor usando HTML y CSS
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-</body>
-<script>
-    function abrir_cv(){
-        let cv = "https://drive.google.com/file/d/1H2dRk8bvx6vVoC6RVUcqQGWhyJ6CXDnT/view?usp=sharing"
-        window.open(cv, '_blank')
-    }
-    function abrir_wts(){
-        let wts = "https://wa.me/51959913931";
-        window.open(wts,'_blank');
-    }
-</script>
+        <!-- ====== Experiencia ====== -->
+        <section class="wrap" id="experiencia">
+            <h2 class="section-title"><span class="dot"></span>Experiencia</h2>
+            <div class="timeline">
+                <!-- Item 1 -->
+                <article class="item">
+                    <div class="dot" aria-hidden="true"></div>
+                    <div class="role-card">
+                        <h3>Desarrollador · Universidad Nacional de Cañete</h3>
+                        <div class="meta">Ago 2021 — Actual · Remoto · Java ·
+                            AWS</div>
+                        <ul>
+                            <li>Participé en el diseño y desarrollo de los sistemas web para el Unidad de Abastecimiento, Centro de Idiomas y Centro Preuniversitario, logrando la implementación y pase a producción de lo sistemas desarrollados.</li>
+                            <li>Autenticación con GMAIL / Correo Corporativo</li>
+                        </ul>
+                    </div>
+                </article>
+                <!-- Item 2 -->
+                <article class="item">
+                    <div class="dot" aria-hidden="true"></div>
+                    <div class="role-card">
+                        <h3>Asistencia de Informatica · Municipalidad Distrital de Cerro Azul - Cañete</h3>
+                        <div class="meta">Feb 2020 — Mar 2020</div>
+                        <ul>
+                            <li>Mantenimiento preventivo de los equipos informaticos.</li>
+                            <li>Recopilar las especificaciones técnicas de los equipos informaticos.</li>
+                            <li>Implemetnación de Asistencia con marcador de huella dactilar.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Cursos y Capacitaciones -->
+        <section class="wrap" id="certificaciones">
+            <h2 class="section-title"><span class="dot"></span>Certificaciones</h2>
+            <div class="grid">
+                <article class="project">
+                    <div class="body">
+                        <h4>Java Programación</h4>
+                        <p class="muted">Fundamentos de JAVA con Netbeans IDE.</p>
+                        <div class="chips">
+                            <a class="button-download" target="_blank" href="https://drive.google.com/file/d/1YocpoPbXcpeYYu5nYTOCo1xB1d98j_YB/view?usp=sharing"> Certificado</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="body">
+                        <h4>Diseño Básico de Material UI</h4>
+                        <p class="muted">Curso realizado en Platzi.</p>
+                        <div class="chips">
+                            <a class="button-download" target="_blank" href="https://drive.google.com/file/d/1yMYX5jX3U6gRATwbNRlwI-aUIMez5QOH/view?usp=sharing"> 
+                                Certificado
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="body">
+                        <h4>Desarrollo Web Fullstack</h4>
+                        <p class="muted">Frontend con rect y Backend API Rest con Spring Boot</p>
+                        <div class="chips">
+                            <a class="button-download" target="_blank" href="https://drive.google.com/file/d/1YocpoPbXcpeYYu5nYTOCo1xB1d98j_YB/view?usp=sharing">
+                                Certificado
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="body">
+                        <h4>Ingenieria de Requerimientos</h4>
+                        <p class="muted">Identificación de los requerimientos funcionales y no funcionales.</p>
+                        <div class="chips">
+                            <a class="button-download" target="_blank" href="https://drive.google.com/file/d/1bwLuGkrFMtYqO3J7aetVZWDUZg4yhv85/view?usp=sharing">
+                                Certificado
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- ====== Proyectos ====== -->
+        <section class="wrap" id="proyectos">
+            <h2 class="section-title"><span class="dot"></span>Proyectos destacados</h2>
+            <div class="grid">
+                <article class="project">
+                    <div class="cover">API REST con Reniec</div>
+                    <div class="body">
+                        <h4>Validar y Registrar con API RENIEC</h4>
+                        <p class="muted">Microservicio que permite validar un número de DNI y registra los datos recibidos, en caso sean válidos. Ideal para integrar en generacion de boleta/factura electronica.</p>
+                        <div class="chips">
+                            <span class="chip">Spring Boot</span>
+                            <span class="chip">PostgreSQL</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="cover">Servicio de Notifs</div>
+                    <div class="body">
+                        <h4>Notificaciones asíncronas</h4>
+                        <p class="muted">Procesamiento con colas, reintentos
+                            exponenciales y DLQs.</p>
+                        <div class="chips">
+                            <span class="chip">RabbitMQ</span>
+                            <span class="chip">Node.js</span>
+                            <span class="chip">Docker</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="cover">Monitoreo</div>
+                    <div class="body">
+                        <h4>Observabilidad 360°</h4>
+                        <p class="muted">Trazas, métricas y logs centralizados
+                            para tiempos de respuesta < 200ms.</p>
+                        <div class="chips">
+                            <span class="chip">OpenTelemetry</span>
+                            <span class="chip">Grafana</span>
+                            <span class="chip">Prometheus</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="cover">Monitoreo</div>
+                    <div class="body">
+                        <h4>Observabilidad 360°</h4>
+                        <p class="muted">Trazas, métricas y logs centralizados
+                            para tiempos de respuesta < 200ms.</p>
+                        <div class="chips">
+                            <span class="chip">OpenTelemetry</span>
+                            <span class="chip">Grafana</span>
+                            <span class="chip">Prometheus</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== Contacto ====== -->
+        <section class="wrap" id="contacto">
+            <h2 class="section-title"><span class="dot"></span>Contacto</h2>
+            <div class="contact">
+                <div class="card">
+                    <form action="#" method="post" onsubmit="return true"
+                        aria-label="Formulario de contacto">
+                        <div class="field">
+                            <label for="name">Nombre</label>
+                            <input id="name" name="name" type="text"
+                                placeholder="Tu nombre" required />
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email"
+                                placeholder="tucorreo@ejemplo.com" required />
+                        </div>
+                        <div class="field">
+                            <label for="msg">Mensaje</label>
+                            <textarea id="msg" name="message"
+                                placeholder="Cuéntame sobre tu proyecto..."></textarea>
+                        </div>
+                        <button class="btn-primary btn-submit" type="submit">Enviar mensaje</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0">Información</h3>
+                    <p class="muted">Respondo en 24–48h. Disponible para
+                        proyectos freelance y roles de largo plazo.</p>
+                    <ul>
+                        <li>📍 Lima, Perú (GMT-5)</li>
+                        <li>💼 Disponible: medio tiempo o tiempo completo</li>
+                        <li>🖇 <a href="https://github.com/gerardoGP" target="_blank" aria-label="Github">github.com/gerardoGP</a></li>
+                        <li>🔗 <a href="https://www.linkedin.com/in/gerardo-enrique-garibay-palomino-196581225/" target="_blank" aria-label="LinkedIn">linkedin.com/in/gerardo-enrique-garibay-palomino</a></li>
+                        <li>📬 <a href="mailto:gerardo210299@gmail.com">gerardo210299@gmail.com</a></li>
+                        <li><i style="margin-left:5px" class="fab fa-whatsapp"></i> <a href="https://wa.me/51922990952">922990952</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== Footer ====== -->
+        <footer>
+            <div class="wrap foot">
+                <small>© <span id="year"></span> Gerardo Garibay. Todos los derechos
+                    reservados.</small>
+                <!-- <div class="social">
+                    <a class="icon-btn" href="#" aria-label="GitHub"
+                        title="GitHub">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true"><path
+                                d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.08 1.84 1.24 1.84 1.24 1.08 1.84 2.83 1.31 3.52 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.37 1.24-3.21-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.9 1.24 3.21 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z" /></svg>
+                    </a>
+                    <a class="icon-btn" href="#" aria-label="LinkedIn"
+                        title="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true"><path
+                                d="M6.94 8.5H3.75V21h3.19V8.5Zm.22-4.45a1.85 1.85 0 1 1-3.7 0 1.85 1.85 0 0 1 3.7 0ZM21 21h-3.19v-6.5c0-1.55-.03-3.54-2.16-3.54-2.16 0-2.49 1.69-2.49 3.43V21H9.97V8.5h3.06v1.71h.04c.42-.78 1.45-1.61 2.98-1.61 3.19 0 3.78 2.1 3.78 4.83V21Z" /></svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:tucorreo@ejemplo.com"
+                        aria-label="Email" title="Email">
+                        <svg width="18" height="18" viewBox="0 0 24 24"
+                            fill="currentColor" aria-hidden="true"><path
+                                d="M22 6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6Zm-2 0-8 5-8-5h16Zm0 12H4V8l8 5 8-5v10Z" /></svg>
+                    </a>
+                </div> -->
+            </div>
+        </footer>
+
+        <script>
+    // Año dinámico en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+    </body>
 </html>
